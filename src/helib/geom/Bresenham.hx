@@ -1,20 +1,46 @@
 package helib.geom;
 
+/**
+	Integer line, circle, and disc iteration, including raycasts.
+**/
 class Bresenham {
+	/**
+		Returns the points of a thin line.
+		When `respectOrder` is `true` the points follow the traversal from `(x0, y0)` to `(x1, y1)`.
+		Otherwise the result is sorted by `y` then `x`, so reversing the endpoints yields the same array.
+	**/
 	public static function getThinLine(x0:Int, y0:Int, x1:Int, y1:Int, respectOrder:Bool = false):Array<GridPoint> {
 		var points:Array<GridPoint> = [];
 
 		iterateThinLine(x0, y0, x1, y1, function(x, y) points.push(new GridPoint(x, y)));
 
+		if (!respectOrder)
+			points.sort(sortByYX);
+
 		return points;
 	}
 
+	/**
+		Returns the points of a thick line.
+		When `respectOrder` is `true` the points follow the traversal from `(x0, y0)` to `(x1, y1)`.
+		Otherwise the result is sorted by `y` then `x`, so reversing the endpoints yields the same array.
+	**/
 	public static function getThickLine(x0:Int, y0:Int, x1:Int, y1:Int, respectOrder:Bool = false):Array<GridPoint> {
 		var points:Array<GridPoint> = [];
 
 		iterateThickLine(x0, y0, x1, y1, function(x, y) points.push(new GridPoint(x, y)));
 
+		if (!respectOrder)
+			points.sort(sortByYX);
+
 		return points;
+	}
+
+	static function sortByYX(a:GridPoint, b:GridPoint):Int {
+		if (a.y != b.y)
+			return a.y - b.y;
+
+		return a.x - b.x;
 	}
 
 	public static function iterateThinLine(x0:Int, y0:Int, x1:Int, y1:Int, cb:Int->Int->Void):Void {

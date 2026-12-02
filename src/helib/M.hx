@@ -37,8 +37,13 @@ class M {
 	public static inline function iclampSym(x:Int, i:Int):Int
 		return x < -i ? -i : (x > i ? i : x);
 
-	public static inline function wrap(x:Int, min:Int, max:Int):Int
-		return x < min ? (x - min) + max + 1 : (x > max ? (x - max) + min - 1 : x);
+	public static inline function wrap(x:Int, min:Int, max:Int):Int {
+		var lo = min < max ? min : max;
+		var hi = min < max ? max : min;
+		var range = hi - lo + 1;
+
+		return lo + ((x - lo) % range + range) % range;
+	}
 
 	public static inline function fmin(x:Float, y:Float):Float
 		return x < y ? x : y;
@@ -55,8 +60,13 @@ class M {
 	public static inline function fclampSym(x:Float, i:Float):Float
 		return x < -i ? -i : (x > i ? i : x);
 
-	public static inline function fwrap(value:Float, lower:Float, upper:Float):Float
-		return value - Std.int((value - lower) / (upper - lower)) * (upper - lower);
+	public static inline function fwrap(value:Float, lower:Float, upper:Float):Float {
+		var span = upper - lower;
+		if (span == 0)
+			return lower;
+
+		return value - Math.floor((value - lower) / span) * span;
+	}
 
 	public static inline function sign(x:Float):Int
 		return x > 0 ? 1 : (x < 0 ? -1 : 0);
@@ -76,8 +86,12 @@ class M {
 	public static inline function isPow2(x:Int):Bool
 		return x > 0 && (x & (x - 1)) == 0;
 
-	public static function nearestPow2(x:Int):Int
+	public static function nearestPow2(x:Int):Int {
+		if (x <= 1)
+			return 1;
+
 		return Std.int(Math.pow(2, Math.round(Math.log(x) / Math.log(2))));
+	}
 
 	public static function nextPow2(x:Int):Int {
 		if (x <= 1)

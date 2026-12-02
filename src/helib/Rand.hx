@@ -52,7 +52,7 @@ class Rand {
 	}
 
 	public inline function rand():Float
-		return (nextInt() & 0x7FFFFFFF) / 2147483647.0;
+		return (nextInt() & 0x7FFFFFFF) / 2147483648.0;
 
 	public inline function random(n:Int):Int {
 		if (n <= 0)

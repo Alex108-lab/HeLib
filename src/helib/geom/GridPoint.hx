@@ -1,4 +1,4 @@
-package lib.geom;
+package helib.geom;
 
 class GridPoint {
 	public var x:Int;

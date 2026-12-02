@@ -1,4 +1,4 @@
-package lib.data;
+package helib.data;
 
 /**
 	Weighted random list.

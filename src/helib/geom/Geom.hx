@@ -1,6 +1,6 @@
-package lib.geom;
+package helib.geom;
 
-import lib.M;
+import helib.M;
 
 class Geom {
 	public static inline function rectOverlapsRect(aX:Float, aY:Float, aWid:Float, aHei:Float, bX:Float, bY:Float, bWid:Float, bHei:Float):Bool

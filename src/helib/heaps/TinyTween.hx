@@ -1,7 +1,7 @@
-package lib.heaps;
+package helib.heaps;
 
-import lib.M;
-import lib.Ease;
+import helib.M;
+import helib.Ease;
 
 enum abstract TinyTweenInterpolation(Int) to Int {
 	var Linear;

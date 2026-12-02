@@ -1,21 +1,21 @@
-import lib.Col;
-import lib.Cooldown;
-import lib.Delayer;
-import lib.Ease;
-import lib.M;
-import lib.Rand;
-import lib.data.FixedArray;
-import lib.data.Grid;
-import lib.data.RandDeck;
-import lib.data.RandList;
-import lib.geom.Bresenham;
-import lib.geom.Geom;
-import lib.geom.GridPoint;
-import lib.heaps.Palette;
-import lib.heaps.Scaler;
-import lib.heaps.Sfx;
-import lib.heaps.TinyTween;
-import lib.heaps.TinyTween.TinyTweenInterpolation;
+import helib.Col;
+import helib.Cooldown;
+import helib.Delayer;
+import helib.Ease;
+import helib.M;
+import helib.Rand;
+import helib.data.FixedArray;
+import helib.data.Grid;
+import helib.data.RandDeck;
+import helib.data.RandList;
+import helib.geom.Bresenham;
+import helib.geom.Geom;
+import helib.geom.GridPoint;
+import helib.heaps.Palette;
+import helib.heaps.Scaler;
+import helib.heaps.Sfx;
+import helib.heaps.TinyTween;
+import helib.heaps.TinyTween.TinyTweenInterpolation;
 
 /**
 	Typechecks every module in the library.

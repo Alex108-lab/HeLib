@@ -1,4 +1,4 @@
-package lib;
+package helib;
 
 /**
 	Color abstract over a packed 0xAARRGGBB integer.

@@ -1,4 +1,4 @@
-package lib.data;
+package helib.data;
 
 @:allow(lib.data.GridIterator)
 class Grid<T> {

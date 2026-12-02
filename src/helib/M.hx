@@ -1,4 +1,4 @@
-package lib;
+package helib;
 
 /**
 	Math helpers and constants.

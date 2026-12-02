@@ -1,4 +1,4 @@
-package lib;
+package helib;
 
 /**
 	Frame-based cooldown timers identified by string keys.

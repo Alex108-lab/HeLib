@@ -1,4 +1,4 @@
-package lib;
+package helib;
 
 /**
 	Deterministic pseudo-random generator (xorshift32).

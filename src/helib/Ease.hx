@@ -1,4 +1,4 @@
-package lib;
+package helib;
 
 /**
 	Easing curves for t in 0..1.

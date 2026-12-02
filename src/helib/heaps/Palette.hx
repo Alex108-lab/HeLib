@@ -1,6 +1,6 @@
-package lib.heaps;
+package helib.heaps;
 
-import lib.Col;
+import helib.Col;
 
 /**
 	A list of colors with helpers to inspect and render them.

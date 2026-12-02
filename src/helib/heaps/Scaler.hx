@@ -1,4 +1,4 @@
-package lib.heaps;
+package helib.heaps;
 
 /**
 	Viewport scaling helpers.

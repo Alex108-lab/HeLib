@@ -1,6 +1,6 @@
-package lib.heaps;
+package helib.heaps;
 
-import lib.M;
+import helib.M;
 
 /**
 	Small wrapper around a sound resource with volume/group/pause helpers.

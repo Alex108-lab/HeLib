@@ -1,4 +1,4 @@
-package lib.data;
+package helib.data;
 
 @:allow(lib.data.FixedArrayIterator)
 class FixedArray<T> {

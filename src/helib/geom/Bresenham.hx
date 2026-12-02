@@ -1,4 +1,4 @@
-package lib.geom;
+package helib.geom;
 
 class Bresenham {
 	public static function getThinLine(x0:Int, y0:Int, x1:Int, y1:Int, respectOrder:Bool = false):Array<GridPoint> {

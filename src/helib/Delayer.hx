@@ -1,4 +1,4 @@
-package lib;
+package helib;
 
 private typedef DelayTask = {
 	var id:Null<String>;

@@ -1,4 +1,4 @@
-package lib.data;
+package helib.data;
 
 /**
 	Shuffle-bag deck: draws every element once before reshuffling.

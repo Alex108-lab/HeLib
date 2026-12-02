@@ -1,12 +1,9 @@
 -cp src
+-cp test
 
 -lib heaps
--lib hlsdl
 
--hl bin/client.hl
+-hl .tmp/check.hl
+#--no-output
 
--main game.Main 
-
--dce full
--D resourcesPath=res
--D windowSize=1080x720
+-main Check

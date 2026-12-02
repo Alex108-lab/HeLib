@@ -114,12 +114,14 @@ class FixedArray<T> {
 	public function removeIndex(idx:Int):Void {
 		if (!exists(idx))
 			return;
+
 		if (preserveOrder) {
 			for (i in idx + 1...nalloc)
 				values[i - 1] = values[i];
 		} else {
 			values[idx] = values[nalloc - 1];
 		}
+
 		nalloc--;
 	}
 
@@ -130,6 +132,7 @@ class FixedArray<T> {
 		for (i in 0...nalloc)
 			if (values[i] == e)
 				return true;
+
 		return false;
 	}
 
@@ -145,23 +148,30 @@ class FixedArray<T> {
 	public function pickRandom(?rnd:Int->Int, removeAfterPick:Bool = false):Null<T> {
 		if (nalloc == 0)
 			return null;
+
 		var f = rnd == null ? Std.random : rnd;
 		var idx = f(nalloc);
 		if (idx < 0)
 			idx = 0;
+
 		if (idx >= nalloc)
 			idx = nalloc - 1;
+
 		var v = values[idx];
+
 		if (removeAfterPick)
 			removeIndex(idx);
+
 		return v;
 	}
 
 	public function filter(fn:T->Bool):Array<T> {
 		var out = [];
+
 		for (i in 0...nalloc)
 			if (fn(values[i]))
 				out.push(values[i]);
+
 		return out;
 	}
 
@@ -174,36 +184,47 @@ class FixedArray<T> {
 
 	public function toArray():Array<T> {
 		var out = [];
+
 		for (i in 0...nalloc)
 			out.push(values[i]);
+
 		return out;
 	}
 
 	public static function fromArray<T>(arr:Array<T>):FixedArray<T> {
 		var fa = new FixedArray<T>(null, arr.length);
+
 		for (v in arr)
 			fa.push(v);
+
 		return fa;
 	}
 
 	public function mapToArray<X>(fn:T->X):Array<X> {
 		var out = [];
+
 		for (i in 0...nalloc)
 			out.push(fn(values[i]));
+
 		return out;
 	}
 
 	public function shuffle(?rnd:Int->Int):Void {
 		var f = rnd == null ? Std.random : rnd;
 		var i = nalloc;
+
 		while (i > 1) {
 			i--;
+
 			var j = f(i + 1);
 			if (j < 0)
 				j = 0;
+
 			if (j > i)
 				j = i;
+
 			var t = values[i];
+
 			values[i] = values[j];
 			values[j] = t;
 		}
@@ -211,18 +232,23 @@ class FixedArray<T> {
 
 	public function bubbleSort(weight:T->Float):Void {
 		var i = nalloc;
+
 		while (i > 1) {
 			var swapped = false;
+
 			for (j in 0...i - 1) {
 				if (weight(values[j]) > weight(values[j + 1])) {
 					var t = values[j];
+
 					values[j] = values[j + 1];
 					values[j + 1] = t;
 					swapped = true;
 				}
 			}
+
 			if (!swapped)
 				break;
+
 			i--;
 		}
 	}

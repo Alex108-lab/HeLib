@@ -1,7 +1,6 @@
 package lib.heaps;
 
 import lib.Col;
-import lib.M;
 
 /**
 	A list of colors with helpers to inspect and render them.
@@ -12,10 +11,12 @@ class Palette {
 	public function new() {}
 
 	public var colors(get, never):Array<Col>;
+
 	inline function get_colors():Array<Col>
 		return internalColors;
 
 	public var length(get, never):Int;
+
 	inline function get_length():Int
 		return internalColors.length;
 
@@ -35,22 +36,27 @@ class Palette {
 		empty();
 
 	public var black(get, never):Col;
+
 	inline function get_black():Col
 		return getClosest(Col.black());
 
 	public var darkGray(get, never):Col;
+
 	inline function get_darkGray():Col
 		return getClosest(Col.parseHex("#555555"));
 
 	public var midGray(get, never):Col;
+
 	inline function get_midGray():Col
 		return getClosest(Col.parseHex("#888888"));
 
 	public var lightGray(get, never):Col;
+
 	inline function get_lightGray():Col
 		return getClosest(Col.parseHex("#CCCCCC"));
 
 	public var white(get, never):Col;
+
 	inline function get_white():Col
 		return getClosest(Col.white());
 
@@ -60,6 +66,7 @@ class Palette {
 
 		var best = internalColors[0];
 		var bestDist = colorDistance(best, target);
+
 		for (i in 1...internalColors.length) {
 			var d = colorDistance(internalColors[i], target);
 			if (d < bestDist) {
@@ -67,6 +74,7 @@ class Palette {
 				best = internalColors[i];
 			}
 		}
+
 		return best;
 	}
 
@@ -74,6 +82,7 @@ class Palette {
 		var dr = a.ri - b.ri;
 		var dg = a.gi - b.gi;
 		var db = a.bi - b.bi;
+
 		return dr * dr + dg * dg + db * db;
 	}
 
@@ -81,7 +90,8 @@ class Palette {
 		return fromPixelsRect(pixels, 0, 0, pixels.width, pixels.height, eachColorSizePx, allowDuplicates);
 	}
 
-	public static function fromPixelsRect(pixels:hxd.Pixels, fromX:Int, fromY:Int, wid:Int, hei:Int, eachColorSizePx:Int = 1, allowDuplicates:Bool = false):Palette {
+	public static function fromPixelsRect(pixels:hxd.Pixels, fromX:Int, fromY:Int, wid:Int, hei:Int, eachColorSizePx:Int = 1,
+			allowDuplicates:Bool = false):Palette {
 		var p = new Palette();
 		var step = eachColorSizePx < 1 ? 1 : eachColorSizePx;
 		var seen = allowDuplicates ? null : new Map<Int, Bool>();
@@ -91,26 +101,35 @@ class Palette {
 			var x = fromX;
 			while (x < fromX + wid) {
 				var c = Col.fromRGBi((pixels.getPixel(x, y) >> 16) & 0xFF, (pixels.getPixel(x, y) >> 8) & 0xFF, pixels.getPixel(x, y) & 0xFF);
+
 				if (seen == null || !seen.exists(c.toInt() & 0xFFFFFF)) {
 					if (seen != null)
 						seen.set(c.toInt() & 0xFFFFFF, true);
+
 					p.addColor(c);
 				}
+
 				x += step;
 			}
+
 			y += step;
 		}
+
 		return p;
 	}
 
 	public function render(colSizePx:Int = 8, ?parent:h2d.Object):h2d.Flow {
 		var size = colSizePx < 1 ? 1 : colSizePx;
 		var flow = new h2d.Flow(parent);
+
 		flow.horizontalSpacing = 1;
+
 		for (c in internalColors) {
 			var tile = h2d.Tile.fromColor(c.toInt() & 0xFFFFFF, size, size);
+
 			new h2d.Bitmap(tile, flow);
 		}
+
 		return flow;
 	}
 

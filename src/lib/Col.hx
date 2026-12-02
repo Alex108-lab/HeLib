@@ -22,21 +22,29 @@ abstract Col(Int) from Int to Int {
 	public static function fromHsl(h:Float, s:Float, l:Float):Col {
 		if (s == 0)
 			return gray(l);
+
 		h *= 6;
+
 		var i = M.floor(h);
 		var c1 = l * (1 - s);
 		var c2 = l * (1 - s * (h - i));
 		var c3 = l * (1 - s * (1 - (h - i)));
+
 		if (i == 0 || i == 6)
 			return fromRGBf(l, c3, c1);
+
 		if (i == 1)
 			return fromRGBf(c2, l, c1);
+
 		if (i == 2)
 			return fromRGBf(c1, l, c3);
+
 		if (i == 3)
 			return fromRGBf(c1, c2, l);
+
 		if (i == 4)
 			return fromRGBf(c3, c1, l);
+
 		return fromRGBf(l, c1, c2);
 	}
 
@@ -99,6 +107,7 @@ abstract Col(Int) from Int to Int {
 
 	static function hexVal(c:String):Int {
 		var v = Std.parseInt("0x" + c);
+
 		return v == null ? 0 : v;
 	}
 
@@ -106,19 +115,26 @@ abstract Col(Int) from Int to Int {
 		var s = hex;
 		if (s.length > 0 && s.charAt(0) == "#")
 			s = s.substr(1);
+
 		var l = s.length;
 		if (l == 1) {
 			var v = hexVal(s) * 17;
+
 			return fromRGBi(v, v, v);
 		}
+
 		if (l == 3)
 			return fromRGBi(hexVal(s.substr(0, 1)) * 17, hexVal(s.substr(1, 1)) * 17, hexVal(s.substr(2, 1)) * 17);
+
 		if (l == 4)
 			return fromRGBi(hexVal(s.substr(1, 1)) * 17, hexVal(s.substr(2, 1)) * 17, hexVal(s.substr(3, 1)) * 17, hexVal(s.substr(0, 1)) * 17);
+
 		if (l == 6 || l == 8) {
 			var v = Std.parseInt("0x" + s);
+
 			return new Col(v == null ? 0 : v);
 		}
+
 		return new Col(0);
 	}
 
@@ -142,6 +158,7 @@ abstract Col(Int) from Int to Int {
 
 	public static function mix(a:Col, b:Col, t:Float):Col {
 		var f = M.fclamp(t, 0, 1);
+
 		return fromRGBi(M.round(M.lerp(a.ri, b.ri, f)), M.round(M.lerp(a.gi, b.gi, f)), M.round(M.lerp(a.bi, b.bi, f)), a.ai);
 	}
 
@@ -158,6 +175,7 @@ abstract Col(Int) from Int to Int {
 
 	inline function set_ri(v:Int):Int {
 		this = fromRGBi(v, gi, bi, ai);
+
 		return v;
 	}
 
@@ -168,6 +186,7 @@ abstract Col(Int) from Int to Int {
 
 	inline function set_gi(v:Int):Int {
 		this = fromRGBi(ri, v, bi, ai);
+
 		return v;
 	}
 
@@ -178,6 +197,7 @@ abstract Col(Int) from Int to Int {
 
 	inline function set_bi(v:Int):Int {
 		this = fromRGBi(ri, gi, v, ai);
+
 		return v;
 	}
 
@@ -188,6 +208,7 @@ abstract Col(Int) from Int to Int {
 
 	inline function set_ai(v:Int):Int {
 		this = fromRGBi(ri, gi, bi, v);
+
 		return v;
 	}
 
@@ -198,6 +219,7 @@ abstract Col(Int) from Int to Int {
 
 	inline function set_rf(v:Float):Float {
 		this = fromRGBf(v, gf, bf, af);
+
 		return v;
 	}
 
@@ -208,6 +230,7 @@ abstract Col(Int) from Int to Int {
 
 	inline function set_gf(v:Float):Float {
 		this = fromRGBf(rf, v, bf, af);
+
 		return v;
 	}
 
@@ -218,6 +241,7 @@ abstract Col(Int) from Int to Int {
 
 	inline function set_bf(v:Float):Float {
 		this = fromRGBf(rf, gf, v, af);
+
 		return v;
 	}
 
@@ -228,6 +252,7 @@ abstract Col(Int) from Int to Int {
 
 	inline function set_af(v:Float):Float {
 		this = fromRGBf(rf, gf, bf, v);
+
 		return v;
 	}
 }

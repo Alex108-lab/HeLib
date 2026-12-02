@@ -10,6 +10,7 @@ class GridPoint {
 	}
 
 	public var cx(get, set):Int;
+
 	inline function get_cx():Int
 		return x;
 
@@ -17,6 +18,7 @@ class GridPoint {
 		return x = v;
 
 	public var cy(get, set):Int;
+
 	inline function get_cy():Int
 		return y;
 

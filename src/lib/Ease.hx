@@ -9,8 +9,10 @@ class Ease {
 	public static function get(name:String):Float->Float {
 		if (curves == null)
 			register();
+
 		if (name == null)
 			return linear;
+
 		var f = curves.get(name);
 		return f == null ? linear : f;
 	}
@@ -18,6 +20,7 @@ class Ease {
 	public static function set(name:String, f:Float->Float):Void {
 		if (curves == null)
 			register();
+
 		curves.set(name, f);
 	}
 
@@ -70,6 +73,7 @@ class Ease {
 
 	public static inline function outCubic(t:Float):Float {
 		var u = t - 1;
+
 		return u * u * u + 1;
 	}
 
@@ -78,58 +82,75 @@ class Ease {
 
 	public static inline function inBack(t:Float):Float {
 		var s = 1.70158;
+
 		return t * t * ((s + 1) * t - s);
 	}
 
 	public static inline function outBack(t:Float):Float {
 		var s = 1.70158;
 		var u = t - 1;
+
 		return u * u * ((s + 1) * u + s) + 1;
 	}
 
 	public static inline function inOutBack(t:Float):Float {
 		var s = 1.70158 * 1.525;
 		var u = t * 2;
+
 		return t < 0.5 ? (u * u * ((s + 1) * u - s)) / 2 : ((u - 2) * (u - 2) * ((s + 1) * (u - 2) + s) + 2) / 2;
 	}
 
 	public static function inElastic(t:Float):Float {
 		if (t == 0 || t == 1)
 			return t;
+
 		var p = 0.3;
+
 		return -Math.pow(2, 10 * (t - 1)) * Math.sin((t - 1 - p / 4) * (2 * Math.PI) / p);
 	}
 
 	public static function outElastic(t:Float):Float {
 		if (t == 0 || t == 1)
 			return t;
+
 		var p = 0.3;
+
 		return Math.pow(2, -10 * t) * Math.sin((t - p / 4) * (2 * Math.PI) / p) + 1;
 	}
 
 	public static function inOutElastic(t:Float):Float {
 		if (t == 0 || t == 1)
 			return t;
+
 		var p = 0.3;
+
 		if (t < 0.5)
 			return -0.5 * Math.pow(2, 20 * t - 10) * Math.sin((20 * t - 11.125) * (2 * Math.PI) / p);
+
 		return 0.5 * Math.pow(2, -20 * t + 10) * Math.sin((20 * t - 11.125) * (2 * Math.PI) / p) + 1;
 	}
 
 	public static function outBounce(t:Float):Float {
 		var n = 7.5625;
 		var d = 2.75;
+
 		if (t < 1 / d)
 			return n * t * t;
+
 		if (t < 2 / d) {
 			t -= 1.5 / d;
+
 			return n * t * t + 0.75;
 		}
+
 		if (t < 2.5 / d) {
 			t -= 2.25 / d;
+
 			return n * t * t + 0.9375;
 		}
+
 		t -= 2.625 / d;
+
 		return n * t * t + 0.984375;
 	}
 

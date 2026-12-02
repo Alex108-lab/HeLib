@@ -54,6 +54,7 @@ class Grid<T> {
 			for (v in data)
 				if (v != null)
 					disposer(v);
+
 		data = [];
 	}
 }
@@ -73,9 +74,11 @@ class GridIterator<T> {
 
 	public function next():Null<T> {
 		var v = grid.data[idx];
+
 		x = idx % grid.wid;
 		y = Std.int(idx / grid.wid);
 		idx++;
+
 		return v;
 	}
 }

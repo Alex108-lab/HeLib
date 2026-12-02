@@ -30,6 +30,7 @@ class Cooldown {
 
 	public inline function has(k:String):Bool {
 		var e = entries.get(k);
+
 		return e != null && e.frames > 0;
 	}
 
@@ -41,6 +42,7 @@ class Cooldown {
 
 	public inline function hasSetF(k:String, frames:Float):Bool {
 		var e = entries.get(k);
+
 		return e != null && e.frames >= frames;
 	}
 
@@ -59,11 +61,13 @@ class Cooldown {
 
 	public inline function getF(k:String):Float {
 		var e = entries.get(k);
+
 		return e == null ? 0 : e.frames;
 	}
 
 	public inline function getInitialValueF(k:String):Float {
 		var e = entries.get(k);
+
 		return e == null ? 0 : e.initial;
 	}
 
@@ -71,23 +75,28 @@ class Cooldown {
 		var e = entries.get(k);
 		if (e == null || e.initial <= 0)
 			return 0;
+
 		return e.frames / e.initial;
 	}
 
 	public function setF(k:String, frames:Float, allowLower:Bool = true, ?onComplete:Void->Void):Void {
 		if (frames <= 0)
 			return;
+
 		var e = entries.get(k);
 		if (e == null) {
 			e = new CooldownEntry();
 			entries.set(k, e);
 			total++;
 		}
+
 		if (allowLower || frames > e.frames) {
 			e.frames = frames;
+
 			if (frames > e.initial)
 				e.initial = frames;
 		}
+
 		if (onComplete != null)
 			e.callbacks.push(onComplete);
 	}
@@ -107,27 +116,38 @@ class Cooldown {
 	public function update(tmod:Float):Void {
 		if (total == 0)
 			return;
+
 		var done:Array<String> = null;
+
 		for (k in entries.keys()) {
 			var e = entries.get(k);
+
 			if (e == null)
 				continue;
+
 			e.frames -= tmod;
 			if (e.frames <= 0) {
 				if (done == null)
 					done = [];
+
 				done.push(k);
 			}
 		}
+
 		if (done != null) {
 			for (k in done) {
 				var e = entries.get(k);
+
 				if (e == null)
 					continue;
+
 				entries.remove(k);
 				total--;
+
 				var cbs = e.callbacks;
+
 				e.callbacks = [];
+
 				for (cb in cbs)
 					cb();
 			}

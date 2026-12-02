@@ -26,6 +26,7 @@ class Delayer {
 	public function addF(?id:String, cb:Void->Void, frames:Float):Void {
 		if (cb == null || frames < 0)
 			return;
+
 		tasks.push({id: id, frames: frames, cb: cb});
 	}
 
@@ -48,14 +49,17 @@ class Delayer {
 	public function runImmediately(id:String):Void {
 		var run:Array<Void->Void> = null;
 		var i = tasks.length;
+
 		while (i-- > 0) {
 			if (tasks[i].id == id) {
 				if (run == null)
 					run = [];
+
 				run.push(tasks[i].cb);
 				tasks.splice(i, 1);
 			}
 		}
+
 		if (run != null)
 			for (cb in run)
 				cb();
@@ -65,6 +69,7 @@ class Delayer {
 		for (t in tasks)
 			if (t.id == id)
 				return true;
+
 		return false;
 	}
 
@@ -76,7 +81,9 @@ class Delayer {
 
 	public function completeEverything():Void {
 		var list = tasks;
+
 		tasks = [];
+
 		for (t in list)
 			t.cb();
 	}
@@ -86,6 +93,7 @@ class Delayer {
 		while (i-- > 0) {
 			var t = tasks[i];
 			t.frames -= tmod;
+
 			if (t.frames <= 0) {
 				tasks.splice(i, 1);
 				t.cb();

@@ -20,7 +20,9 @@ class TinyTween {
 	public var interp:TinyTweenInterpolation = EaseInOut;
 
 	public dynamic function applyValue(v:Float):Void {}
+
 	public dynamic function onValueApplied(v:Float):Void {}
+
 	public dynamic function onCompleteOnce():Void {}
 
 	var from:Float = 0;
@@ -51,13 +53,16 @@ class TinyTween {
 	public function start(from:Float, to:Float, durationS:Float, interp:TinyTweenInterpolation = EaseInOut, continueExisting:Bool = true):Void {
 		if (continueExisting && running)
 			from = curValue;
+
 		this.from = from;
 		this.to = to;
 		this.durationS = durationS < 0 ? 0 : durationS;
 		this.interp = interp;
+
 		elapsedS = 0;
 		running = true;
 		curValue = from;
+
 		applyValue(curValue);
 		onValueApplied(curValue);
 	}
@@ -73,29 +78,38 @@ class TinyTween {
 			return false;
 
 		elapsedS += tmod / fps;
+
 		var ratio = durationS <= 0 ? 1 : M.fclamp(elapsedS / durationS, 0, 1);
 
 		curValue = M.lerp(from, to, curve(ratio));
+
 		applyValue(curValue);
 		onValueApplied(curValue);
 
 		if (ratio >= 1) {
 			running = false;
+
 			var cb = onCompleteOnce;
+
 			onCompleteOnce = null;
+
 			if (cb != null)
 				cb();
 		}
+
 		return running;
 	}
 
 	inline function curve(t:Float):Float {
 		if (interp == Linear)
 			return Ease.linear(t);
+
 		if (interp == EaseIn)
 			return Ease.inCubic(t);
+
 		if (interp == EaseOut)
 			return Ease.outCubic(t);
+
 		return Ease.inOutCubic(t);
 	}
 }

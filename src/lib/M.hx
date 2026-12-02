@@ -82,12 +82,14 @@ class M {
 	public static function nextPow2(x:Int):Int {
 		if (x <= 1)
 			return 1;
+
 		var t = x - 1;
 		t |= t >> 1;
 		t |= t >> 2;
 		t |= t >> 4;
 		t |= t >> 8;
 		t |= t >> 16;
+
 		return t + 1;
 	}
 
@@ -105,18 +107,23 @@ class M {
 		var c = r1 * r2 + c1 * c2;
 		var s0 = 1 - t;
 		var s1 = t;
+
 		if (c < 0) {
 			if (1 + c > EPS) {
 				var o = Math.acos(-c);
 				var s = Math.sin(o);
+
 				s0 = Math.sin((1 - t) * o) / s;
 				s1 = Math.sin(t * o) / s;
 			}
+
 			return Math.atan2(s0 * c1 - s1 * c2, s0 * r1 - s1 * r2) * 2;
 		}
+
 		if (1 - c > EPS) {
 			var o = Math.acos(c);
 			var s = Math.sin(o);
+
 			s0 = Math.sin((1 - t) * o) / s;
 			s1 = Math.sin(t * o) / s;
 		}

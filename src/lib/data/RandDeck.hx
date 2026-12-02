@@ -13,6 +13,7 @@ class RandDeck<T> {
 
 	public function new(?rnd:Int->Int, ?values:Array<T>) {
 		this.rnd = rnd == null ? Std.random : rnd;
+
 		if (values != null)
 			for (v in values)
 				push(v);
@@ -28,15 +29,20 @@ class RandDeck<T> {
 		var i = pool.length;
 		while (i > 1) {
 			i--;
+
 			var j = rnd(i + 1);
 			if (j < 0)
 				j = 0;
+
 			if (j > i)
 				j = i;
+
 			var t = pool[i];
+
 			pool[i] = pool[j];
 			pool[j] = t;
 		}
+
 		curIdx = 0;
 	}
 
@@ -52,17 +58,21 @@ class RandDeck<T> {
 	public function draw():Null<T> {
 		if (size == 0)
 			return null;
+
 		if (curIdx >= size) {
 			if (!autoShuffle)
 				return null;
+
 			shuffle();
 		}
+
 		return pool[curIdx++];
 	}
 
 	public inline function peekNextDraw():Null<T> {
 		if (size == 0)
 			return null;
+
 		return pool[curIdx >= size ? 0 : curIdx];
 	}
 

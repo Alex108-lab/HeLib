@@ -15,11 +15,15 @@ class Scaler {
 	public static function bestFit_f(widPx:Float, ?heiPx:Float, ?contextWid:Float, ?contextHei:Float, allowBelowOne:Bool = false):Float {
 		var cw = contextWid == null ? getViewportWidth() : contextWid;
 		var ch = contextHei == null ? getViewportHeight() : contextHei;
+
 		if (heiPx == null)
 			heiPx = widPx;
+
 		if (widPx <= 0 || heiPx <= 0)
 			return 1;
+
 		var s = Math.min(cw / widPx, ch / heiPx);
+
 		return allowBelowOne ? s : Math.max(1, s);
 	}
 
@@ -27,8 +31,10 @@ class Scaler {
 		return Std.int(bestFit_f(widPx, heiPx, contextWid, contextHei, allowBelowOne));
 	}
 
-	public static function bestFit_smart(widPx:Float, ?heiPx:Float, ?contextWid:Float, ?contextHei:Float, integerIfBelow:Int = 3, allowBelowOne:Bool = false):Float {
+	public static function bestFit_smart(widPx:Float, ?heiPx:Float, ?contextWid:Float, ?contextHei:Float, integerIfBelow:Int = 3,
+			allowBelowOne:Bool = false):Float {
 		var s = bestFit_f(widPx, heiPx, contextWid, contextHei, allowBelowOne);
+
 		return s >= integerIfBelow ? Std.int(s) : s;
 	}
 
@@ -43,11 +49,15 @@ class Scaler {
 	public static function fill_f(widPx:Float, ?heiPx:Float, ?contextWid:Float, ?contextHei:Float, integerScale:Bool = true):Float {
 		var cw = contextWid == null ? getViewportWidth() : contextWid;
 		var ch = contextHei == null ? getViewportHeight() : contextHei;
+
 		if (heiPx == null)
 			heiPx = widPx;
+
 		if (widPx <= 0 || heiPx <= 0)
 			return 1;
+
 		var s = Math.max(cw / widPx, ch / heiPx);
+
 		return integerScale ? Math.ceil(s) : s;
 	}
 }

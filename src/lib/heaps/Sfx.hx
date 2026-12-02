@@ -25,11 +25,14 @@ class Sfx {
 
 	function set_volume(v:Float):Float {
 		volume = M.fclamp(v, 0, 1);
+
 		applyVolume();
+
 		return volume;
 	}
 
 	public var baseDurationS(get, never):Float;
+
 	function get_baseDurationS():Float {
 		if (sound == null)
 			return 0;
@@ -42,6 +45,7 @@ class Sfx {
 
 	public static function setGroupVolume(id:Int, v:Float):Void {
 		groupVolumes.set(id, M.fclamp(v, 0, 1));
+
 		for (s in active)
 			if (s.groupId == id)
 				s.applyVolume();
@@ -52,6 +56,7 @@ class Sfx {
 
 	public static function setMasterVolume(v:Float):Void {
 		masterVolume = M.fclamp(v, 0, 1);
+
 		for (s in active)
 			s.applyVolume();
 	}
@@ -67,6 +72,7 @@ class Sfx {
 	public function play(loop:Bool = false, ?vol:Float):Sfx {
 		if (vol != null)
 			volume = vol;
+
 		if (sound == null)
 			return this;
 
@@ -81,15 +87,19 @@ class Sfx {
 		if (c != null) {
 			channel = c;
 			paused = false;
+
 			c.onEnd = function() {
 				channel = null;
 				active.remove(this);
+
 				var cb = onEnd;
 				if (cb != null)
 					cb();
 			};
+
 			active.push(this);
 		}
+
 		return this;
 	}
 
@@ -98,6 +108,7 @@ class Sfx {
 			channel.stop();
 			channel = null;
 		}
+
 		paused = false;
 		active.remove(this);
 	}
@@ -125,38 +136,45 @@ class Sfx {
 	public function togglePlayStop(loop:Bool = false, ?vol:Float):Bool {
 		if (isCurrentlyPlaying()) {
 			stop();
+
 			return false;
 		}
+
 		play(loop, vol);
+
 		return true;
 	}
 
 	public function togglePlayPause():Bool {
 		if (channel == null)
 			return false;
+
 		if (paused) {
 			resume();
+
 			return true;
 		}
+
 		pause();
+
 		return false;
 	}
 
 	public function fadeTo(targetVol:Float, time:Float):Sfx {
 		if (channel != null)
 			channel.fadeTo(M.fclamp(targetVol, 0, 1), time);
+
 		return this;
 	}
 
 	public function dispose():Void {
 		stop();
+
 		onEnd = null;
 		sound = null;
 	}
 
 	@:keep public function toString():String {
-		return "Sfx"
-			+ (customIdentifier != null ? "." + customIdentifier : "")
-			+ (sound == null ? "" : "[" + sound.entry.path + "]");
+		return "Sfx" + (customIdentifier != null ? "." + customIdentifier : "") + (sound == null ? "" : "[" + sound.entry.path + "]");
 	}
 }

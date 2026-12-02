@@ -4,6 +4,6 @@
 -lib heaps
 
 -hl .tmp/check.hl
-#--no-output
+--no-output
 
 -main Check

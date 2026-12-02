@@ -60,15 +60,20 @@ class Palette {
 	inline function get_white():Col
 		return getClosest(Col.white());
 
+	/**
+		Returns the palette color closest to `target`.
+		When `useLab` is `true` the distance is measured in CIE Lab (D65) for better perceptual
+		matching; otherwise a plain squared RGB distance is used.
+	**/
 	public function getClosest(target:Col, useLab:Bool = false):Col {
 		if (internalColors.length == 0)
 			return target;
 
 		var best = internalColors[0];
-		var bestDist = colorDistance(best, target);
+		var bestDist:Float = useLab ? labDistance(best, target) : colorDistance(best, target);
 
 		for (i in 1...internalColors.length) {
-			var d = colorDistance(internalColors[i], target);
+			var d:Float = useLab ? labDistance(internalColors[i], target) : colorDistance(internalColors[i], target);
 			if (d < bestDist) {
 				bestDist = d;
 				best = internalColors[i];
@@ -85,6 +90,45 @@ class Palette {
 
 		return dr * dr + dg * dg + db * db;
 	}
+
+	static function labDistance(a:Col, b:Col):Float {
+		var la = rgbToLab(a);
+		var lb = rgbToLab(b);
+		var dl = la.l - lb.l;
+		var da = la.a - lb.a;
+		var db = la.b - lb.b;
+
+		return dl * dl + da * da + db * db;
+	}
+
+	static function rgbToLab(c:Col):{l:Float, a:Float, b:Float} {
+		var r = srgbToLinear(c.ri);
+		var g = srgbToLinear(c.gi);
+		var bl = srgbToLinear(c.bi);
+
+		var x = r * 0.4124564 + g * 0.3575761 + bl * 0.1804375;
+		var y = r * 0.2126729 + g * 0.7151522 + bl * 0.0721750;
+		var z = r * 0.0193339 + g * 0.1191920 + bl * 0.9503041;
+
+		var fx = labF(x / 0.95047);
+		var fy = labF(y);
+		var fz = labF(z / 1.08883);
+
+		return {
+			l: 116 * fy - 16,
+			a: 500 * (fx - fy),
+			b: 200 * (fy - fz)
+		};
+	}
+
+	static inline function srgbToLinear(v:Int):Float {
+		var c = v / 255;
+
+		return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+	}
+
+	static inline function labF(t:Float):Float
+		return t > 0.008856 ? Math.pow(t, 1.0 / 3.0) : 7.787 * t + 16.0 / 116.0;
 
 	public static function fromPixels(pixels:hxd.Pixels, eachColorSizePx:Int = 1, allowDuplicates:Bool = false):Palette {
 		return fromPixelsRect(pixels, 0, 0, pixels.width, pixels.height, eachColorSizePx, allowDuplicates);

@@ -4,6 +4,10 @@ package helib;
 	Frame-based cooldown timers identified by string keys.
 **/
 class Cooldown {
+	/**
+		Maximum number of active cooldown entries. When the limit is reached, new keys are ignored.
+		Values `<= 0` disable the limit.
+	**/
 	public static var DEFAULT_COUNT_LIMIT:Int = 512;
 
 	public var baseFps(default, null):Float;
@@ -85,6 +89,9 @@ class Cooldown {
 
 		var e = entries.get(k);
 		if (e == null) {
+			if (DEFAULT_COUNT_LIMIT > 0 && total >= DEFAULT_COUNT_LIMIT)
+				return;
+
 			e = new CooldownEntry();
 			entries.set(k, e);
 			total++;

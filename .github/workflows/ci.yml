@@ -1,0 +1,24 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  haxe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: 4.3.6
+
+      - name: Install dependencies
+        run: |
+          haxelib install heaps --quiet
+          haxelib install utest --quiet
+
+      - name: Typecheck
+        run: haxe build.hxml
+
+      - name: Test
+        run: haxe test.hxml

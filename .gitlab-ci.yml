@@ -8,6 +8,15 @@
 stages:
 - test
 - secret-detection
+haxe:
+  stage: test
+  image: haxe:4.3
+  before_script:
+  - haxelib install heaps --quiet
+  - haxelib install utest --quiet
+  script:
+  - haxe build.hxml
+  - haxe test.hxml
 sast:
   stage: test
 include:

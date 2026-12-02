@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "indentation": {
+    "character": "\t"
+  },
+  "lineEnds": {
+    "leftCurly": "both",
+    "rightCurly": "both",
+    "emptyCurly": "noBreak"
+  },
+  "sameLine": {
+    "else": "keep"
+  }
+}

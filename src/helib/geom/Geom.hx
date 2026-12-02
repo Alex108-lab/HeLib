@@ -2,6 +2,10 @@ package helib.geom;
 
 import helib.M;
 
+/**
+	Engine-agnostic geometry helpers: overlaps, containment, line intersections,
+	and centered rectangle iteration.
+**/
 class Geom {
 	public static inline function rectOverlapsRect(aX:Float, aY:Float, aWid:Float, aHei:Float, bX:Float, bY:Float, bWid:Float, bHei:Float):Bool
 		return aX < bX + bWid && aX + aWid > bX && aY < bY + bHei && aY + aHei > bY;

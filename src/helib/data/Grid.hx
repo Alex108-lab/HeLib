@@ -1,6 +1,9 @@
 package helib.data;
 
-@:allow(lib.data.GridIterator)
+/**
+	Row-major 2D grid of nullable values with bounds-checked access.
+**/
+@:allow(helib.data.GridIterator)
 class Grid<T> {
 	public var wid(default, null):Int;
 	public var hei(default, null):Int;

@@ -1,5 +1,8 @@
 package helib.geom;
 
+/**
+	Integer 2D point with equality, distance helpers, and string formatting.
+**/
 class GridPoint {
 	public var x:Int;
 	public var y:Int;

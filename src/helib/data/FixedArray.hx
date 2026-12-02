@@ -1,6 +1,12 @@
 package helib.data;
 
-@:allow(lib.data.FixedArrayIterator)
+/**
+	A capacity-bounded array with optional auto-expansion.
+
+	When `preserveOrder` is `false`, removals fill the gap with the last element,
+	which keeps operations O(1) at the cost of reordering.
+**/
+@:allow(helib.data.FixedArrayIterator)
 class FixedArray<T> {
 	public var name:Null<String>;
 	public var preserveOrder:Bool = false;

@@ -1,0 +1,23 @@
+{
+  "name": "helib",
+  "url": "https://github.com/Alex108-lab/HeLib",
+  "license": "MIT",
+  "tags": [
+    "heaps",
+    "hashlink",
+    "math",
+    "colors",
+    "data-structures",
+    "geometry"
+  ],
+  "description": "Small utility helpers for Haxe: math, deterministic RNG, colors, data containers, grid geometry, and lightweight Heaps integrations.",
+  "version": "0.1.0",
+  "classPath": "src",
+  "releasenote": "Initial release.",
+  "contributors": [
+    "Alex108-lab"
+  ],
+  "dependencies": {
+    "heaps": ""
+  }
+}

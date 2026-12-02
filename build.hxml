@@ -1,0 +1,12 @@
+-cp src
+
+-lib heaps
+-lib hlsdl
+
+-hl bin/client.hl
+
+-main game.Main 
+
+-dce full
+-D resourcesPath=res
+-D windowSize=1080x720

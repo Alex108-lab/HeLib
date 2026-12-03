@@ -378,6 +378,47 @@ class M {
 		return posMod(h ^ (h >> 16), max);
 	}
 
+	public static inline function bezier3(t:Float, p0:Float, p1:Float, p2:Float):Float {
+		t = fclamp(t, 0, 1);
+
+		var a = p0 + (p1 - p0) * t;
+		var b = p1 + (p2 - p1) * t;
+
+		return a + (b - a) * t;
+	}
+
+	public static inline function bezier4(t:Float, p0:Float, p1:Float, p2:Float, p3:Float):Float {
+		t = fclamp(t, 0, 1);
+
+		var a = p0 + (p1 - p0) * t;
+		var b = p1 + (p2 - p1) * t;
+		var c = p2 + (p3 - p2) * t;
+		var ab = a + (b - a) * t;
+		var bc = b + (c - b) * t;
+
+		return ab + (bc - ab) * t;
+	}
+
+	public static inline function bezierFull4(t:Float, x0:Float, x1:Float, x2:Float, x3:Float, y0:Float, y1:Float, y2:Float, y3:Float):Float {
+		var u = bezier4(t, x0, x1, x2, x3);
+
+		return bezier4(u, y0, y1, y2, y3);
+	}
+
+	public static inline function rotateX(x:Float, y:Float, rotCenterX:Float, rotCenterY:Float, ang:Float):Float {
+		var dx = x - rotCenterX;
+		var dy = y - rotCenterY;
+
+		return rotCenterX + dx * Math.cos(ang) + dy * Math.sin(ang);
+	}
+
+	public static inline function rotateY(x:Float, y:Float, rotCenterX:Float, rotCenterY:Float, ang:Float):Float {
+		var dx = x - rotCenterX;
+		var dy = y - rotCenterY;
+
+		return rotCenterY - dx * Math.sin(ang) + dy * Math.cos(ang);
+	}
+
 	macro public static function pow(v:Expr, power:Expr):Expr {
 		var pos = haxe.macro.Context.currentPos();
 		var exponent:Int;

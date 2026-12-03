@@ -93,6 +93,35 @@ class TestM extends utest.Test {
 		Assert.floatEquals(27, M.pow(x, 3), 1e-9);
 	}
 
+	function testBezier() {
+		Assert.floatEquals(0, M.bezier3(0, 0, 1, 0.5), 1e-9);
+		Assert.floatEquals(0.625, M.bezier3(0.5, 0, 1, 0.5), 1e-9);
+		Assert.floatEquals(0.5, M.bezier3(1, 0, 1, 0.5), 1e-9);
+		Assert.floatEquals(0, M.bezier3(-1, 0, 1, 0.5), 1e-9);
+		Assert.floatEquals(0.5, M.bezier3(2, 0, 1, 0.5), 1e-9);
+
+		Assert.floatEquals(0, M.bezier4(0, 0, 0.4, 0.9, 1), 1e-9);
+		Assert.floatEquals(0.6125, M.bezier4(0.5, 0, 0.4, 0.9, 1), 1e-9);
+		Assert.floatEquals(1, M.bezier4(1, 0, 0.4, 0.9, 1), 1e-9);
+
+		Assert.floatEquals(2, M.bezierFull4(0, 0, 1, 2, 3, 2, 3, 4, 5), 1e-9);
+		Assert.floatEquals(5, M.bezierFull4(1, 0, 1, 2, 3, 2, 3, 4, 5), 1e-9);
+	}
+
+	function testRotate() {
+		Assert.floatEquals(3, M.rotateX(3, 4, 3, 4, M.PI), 1e-9);
+		Assert.floatEquals(4, M.rotateY(3, 4, 3, 4, M.PI), 1e-9);
+
+		Assert.floatEquals(1, M.rotateX(1, 0, 0, 0, 0), 1e-9);
+		Assert.floatEquals(0, M.rotateY(1, 0, 0, 0, 0), 1e-9);
+
+		Assert.floatEquals(0, M.rotateX(1, 0, 0, 0, M.PIHALF), 1e-9);
+		Assert.floatEquals(-1, M.rotateY(1, 0, 0, 0, M.PIHALF), 1e-9);
+
+		Assert.floatEquals(-1, M.rotateX(1, 0, 0, 0, M.PI), 1e-9);
+		Assert.floatEquals(0, M.rotateY(1, 0, 0, 0, M.PI), 1e-9);
+	}
+
 	function testDistances() {
 		Assert.floatEquals(25, M.distSqr(0, 0, 3, 4), 1e-9);
 		Assert.equals(25, M.idistSqr(0, 0, 3, 4));

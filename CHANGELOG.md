@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Class documentation for `FixedArray`, `Grid`, `Geom`, and `GridPoint`.
 - `M` helpers for number validation, gcd/exp/pow, snapping, ratios, distances,
   angle normalization/wrapping, and seeded/random ranges.
+- Bezier curve and coordinate rotation helpers in `M` (`bezier3`, `bezier4`,
+  `bezierFull4`, `rotateX`, `rotateY`).
 
 ### Changed
 

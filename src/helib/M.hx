@@ -1,5 +1,7 @@
 package helib;
 
+import haxe.macro.Expr;
+
 /**
 	Math helpers and constants.
 **/
@@ -21,6 +23,54 @@ class M {
 
 	public static inline function toDeg(rad:Float):Float
 		return rad * RAD_DEG;
+
+	public static inline function notZero(v:Float, ifZero:Float = 0.000001):Float
+		return v == 0 ? ifZero : v;
+
+	public static inline function eqSgn(x:Int, y:Int):Bool
+		return (x < 0) == (y < 0);
+
+	public static function gcd(x:Int, y:Int):Int {
+		var a = iabs(x);
+		var b = iabs(y);
+
+		while (b != 0) {
+			var r = a % b;
+			a = b;
+			b = r;
+		}
+
+		return a;
+	}
+
+	public static function exp(base:Int, power:Int):Int {
+		if (power <= 0)
+			return 1;
+
+		var b = base;
+		var result = 1;
+
+		while (power > 0) {
+			if ((power & 1) != 0)
+				result *= b;
+
+			power >>= 1;
+
+			if (power > 0)
+				b *= b;
+		}
+
+		return result;
+	}
+
+	public static inline function ofBool(x:Bool):Int
+		return x ? 1 : 0;
+
+	public static inline function nullDefault<T>(v:Null<T>, fallback:T):T
+		return v == null ? fallback : v;
+
+	public static inline function isValidNumber(v:Null<Float>):Bool
+		return v != null && !Math.isNaN(v) && Math.isFinite(v);
 
 	public static inline function imin(x:Int, y:Int):Int
 		return x < y ? x : y;
@@ -45,6 +95,15 @@ class M {
 		return lo + ((x - lo) % range + range) % range;
 	}
 
+	public static inline function posMod(i:Int, m:Int):Int {
+		if (m == 0)
+			return 0;
+
+		var r = i % m;
+
+		return r < 0 ? r + iabs(m) : r;
+	}
+
 	public static inline function fmin(x:Float, y:Float):Float
 		return x < y ? x : y;
 
@@ -67,6 +126,12 @@ class M {
 
 		return value - Math.floor((value - lower) / span) * span;
 	}
+
+	public static inline function subRatio(r:Float, min:Float, max:Float):Float
+		return max == min ? 0 : fclamp((r - min) / (max - min), 0, 1);
+
+	public static inline function snapValue(v:Float, snapInterval:Float):Float
+		return snapInterval == 0 ? v : round(v / snapInterval) * snapInterval;
 
 	public static inline function sign(x:Float):Int
 		return x > 0 ? 1 : (x < 0 ? -1 : 0);
@@ -161,6 +226,15 @@ class M {
 		return Math.round(x * p) / p;
 	}
 
+	public static function pretty(v:Float, precision:Int = 2):Float {
+		if (precision <= 0)
+			return round(v);
+
+		var p = Math.pow(10, precision);
+
+		return Math.round(v * p) / p;
+	}
+
 	public static inline function invSqrt(x:Float):Float
 		return 1 / Math.sqrt(x);
 
@@ -172,4 +246,158 @@ class M {
 
 	public static inline function inRange(x:Float, min:Float, max:Float):Bool
 		return x >= min && x <= max;
+
+	public static inline function distSqr(ax:Float, ay:Float, bx:Float, by:Float):Float {
+		var dx = ax - bx;
+		var dy = ay - by;
+
+		return dx * dx + dy * dy;
+	}
+
+	public static inline function idistSqr(ax:Int, ay:Int, bx:Int, by:Int):Int {
+		var dx = ax - bx;
+		var dy = ay - by;
+
+		return dx * dx + dy * dy;
+	}
+
+	public static inline function dist(ax:Float, ay:Float, bx:Float, by:Float):Float
+		return Math.sqrt(distSqr(ax, ay, bx, by));
+
+	public static inline function distSegment(x:Float, y:Float, ax:Float, ay:Float, bx:Float, by:Float):Float
+		return Math.sqrt(distSegmentSqr(x, y, ax, ay, bx, by));
+
+	public static inline function distSegmentSqr(x:Float, y:Float, ax:Float, ay:Float, bx:Float, by:Float):Float {
+		var dx = bx - ax;
+		var dy = by - ay;
+		var lenSqr = dx * dx + dy * dy;
+
+		if (lenSqr <= EPS)
+			return distSqr(x, y, ax, ay);
+
+		var t = fclamp(((x - ax) * dx + (y - ay) * dy) / lenSqr, 0, 1);
+
+		return distSqr(x, y, ax + t * dx, ay + t * dy);
+	}
+
+	public static inline function angTo(fx:Float, fy:Float, tx:Float, ty:Float):Float
+		return Math.atan2(ty - fy, tx - fx);
+
+	public static inline function normalizeDeg(a:Float):Float {
+		a %= 360;
+
+		if (a > 180)
+			a -= 360;
+
+		if (a < -180)
+			a += 360;
+
+		return a;
+	}
+
+	public static inline function normalizeRad(a:Float):Float {
+		a %= PI2;
+
+		if (a > PI)
+			a -= PI2;
+
+		if (a < -PI)
+			a += PI2;
+
+		return a;
+	}
+
+	public static inline function degSubstract(a:Float, b:Float):Float
+		return normalizeDeg(normalizeDeg(a) - normalizeDeg(b));
+
+	public static inline function degDistance(a:Float, b:Float):Float
+		return fabs(degSubstract(a, b));
+
+	public static inline function radSubstract(a:Float, b:Float):Float
+		return normalizeRad(normalizeRad(a) - normalizeRad(b));
+
+	public static inline function radDistance(a:Float, b:Float):Float
+		return fabs(radSubstract(a, b));
+
+	public static function radClamp(a:Float, refAng:Float, maxDelta:Float):Float {
+		var d = radSubstract(a, refAng);
+
+		if (d > maxDelta)
+			return refAng + maxDelta;
+
+		if (d < -maxDelta)
+			return refAng - maxDelta;
+
+		return a;
+	}
+
+	public static inline function radCloseTo(curAng:Float, target:Float, maxAngDist:Float):Bool
+		return radDistance(curAng, target) <= fabs(maxAngDist);
+
+	public static inline function wrapTo(n:Float, mod:Float):Float {
+		var m = fabs(mod);
+
+		if (m == 0)
+			return n;
+
+		return fwrap(n + m, 0, m * 2) - m;
+	}
+
+	public static inline function wrapToPi(x:Float):Float
+		return normalizeRad(x);
+
+	public static inline function frand(?rnd:Void->Float):Float
+		return rnd == null ? Math.random() : rnd();
+
+	public static inline function frandRange(min:Float, max:Float, ?rnd:Void->Float):Float
+		return min + (max - min) * frand(rnd);
+
+	public static inline function frandRangeSym(range:Float, ?rnd:Void->Float):Float
+		return frandRange(-range, range, rnd);
+
+	public static inline function rand(max:Int = 0x7FFFFFFF, ?rnd:Void->Float):Int
+		return max <= 0 ? 0 : Std.int(frand(rnd) * max);
+
+	public static inline function randRange(min:Int, max:Int, ?rnd:Void->Float):Int {
+		var lo = imin(min, max);
+		var hi = imax(min, max);
+
+		return lo + Std.int(frand(rnd) * (hi - lo + 1));
+	}
+
+	public static inline function randRangeSym(range:Int, ?rnd:Void->Float):Int
+		return randRange(-range, range, rnd);
+
+	public static inline function randSeedCoords(seed:Int, x:Int, y:Int, max:Int):Int {
+		if (max <= 0)
+			return 0;
+
+		var h = seed + x * 374761393 + y * 668265263;
+		h = (h ^ (h >> 13)) * 1274126177;
+
+		return posMod(h ^ (h >> 16), max);
+	}
+
+	macro public static function pow(v:Expr, power:Expr):Expr {
+		var pos = haxe.macro.Context.currentPos();
+		var exponent:Int;
+
+		switch (power.expr) {
+			case EConst(CInt(s)):
+				exponent = Std.parseInt(s) ?? 0;
+			default:
+				haxe.macro.Context.error("M.pow requires a constant Int exponent", power.pos);
+				exponent = 0;
+		}
+
+		if (exponent < 1 || exponent > 256)
+			haxe.macro.Context.error("M.pow exponent must be in 1...256", power.pos);
+
+		var result = {expr: EParenthesis(v), pos: pos};
+
+		for (_ in 1...exponent)
+			result = {expr: EBinop(OpMult, result, v), pos: pos};
+
+		return result;
+	}
 }

@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions and GitLab CI jobs that typecheck the library and run tests.
 - Editor/tooling configuration (`.editorconfig`, `.hxformat`).
 - Class documentation for `FixedArray`, `Grid`, `Geom`, and `GridPoint`.
+- `M` helpers for number validation, gcd/exp/pow, snapping, ratios, distances,
+  angle normalization/wrapping, and seeded/random ranges.
 
 ### Changed
 

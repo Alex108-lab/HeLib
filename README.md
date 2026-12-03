@@ -98,7 +98,7 @@ haxe test.hxml
 
 | Module | Package | Summary |
 | --- | --- | --- |
-| `M` | `helib` | Math constants and numeric helpers (clamp, wrap, lerp, slerp, powers of two, rounding). |
+| `M` | `helib` | Math constants and numeric helpers (clamp, wrap, lerp, slerp, distances, angles, random ranges, rounding). |
 | `Rand` | `helib` | Deterministic xorshift32 RNG with ranged, weighted, and array helpers. |
 | `Col` | `helib` | Packed ARGB color abstract with RGB/HSL/hex construction, mixing, and shading. |
 | `Ease` | `helib` | Named easing curves (quad, cubic, back, elastic, bounce) for `t` in `0..1`. |
